@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef4ff">
+<title>OMEXLA EduSphere — Global Learning Hub</title>
+<style>
+:root{--ink:#17243c;--muted:#71809a;--line:#e3eaf5;--paper:#fff;--bg:#f3f7ff;--blue:#3867e8;--blue2:#6f8dff;--purple:#8a63e8;--mint:#28a990;--soft:#f7f9fe;--shadow:0 18px 48px rgba(43,69,120,.10);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 480px at 80% -5%,rgba(175,196,255,.36),transparent 70%),radial-gradient(750px 420px at 10% 5%,rgba(222,207,255,.32),transparent 70%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr);max-width:1600px;margin:auto}.sidebar{padding:24px 16px 20px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px}.brand-mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,#3a6df0,#a16bea);box-shadow:0 8px 20px #6e8bed55;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;letter-spacing:-1px}.brand-name{font-size:16px;font-weight:900;letter-spacing:.8px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2.4px;margin-top:2px}.nav-label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#9aa7bb;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav-btn{border:0;background:transparent;color:#64728c;text-align:left;padding:12px 13px;border-radius:13px;display:flex;gap:12px;align-items:center;font-weight:700;font-size:13px;transition:.18s}.nav-btn .ico{width:20px;text-align:center;font-size:16px}.nav-btn:hover{background:#fff;color:var(--blue)}.nav-btn.active{background:#e7edff;color:#315fe0;box-shadow:inset 0 0 0 1px #d7e1ff}.sidebar-spacer{flex:1}.sidebar-note{padding:15px;border-radius:18px;background:linear-gradient(145deg,#e8eeff,#f3edff);border:1px solid #dce5ff}.sidebar-note strong{display:block;font-size:12px;margin-bottom:5px}.sidebar-note p{margin:0;color:#677895;font-size:11px;line-height:1.55}.sidebar-foot{font-size:10px;color:#9aa6b9;padding:4px 9px}.main{min-width:0;padding:22px 28px 80px 12px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:3px 0 24px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}.top-actions{display:flex;gap:9px;align-items:center}.status-pill,.soft-btn{border:1px solid var(--line);background:#ffffffc9;border-radius:999px;padding:9px 13px;color:#60708b;font-size:11px;font-weight:750}.status-pill{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#21b68f;box-shadow:0 0 0 4px #dff7ef}.hero{position:relative;overflow:hidden;padding:30px 30px 28px;border-radius:28px;background:linear-gradient(118deg,#202f67 0%,#3e54a1 52%,#8068c8 100%);color:white;box-shadow:0 22px 55px rgba(60,78,151,.23);margin-bottom:18px}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:300px;height:300px;right:8%;top:-210px;background:#ffffff1a;filter:blur(1px)}.hero:after{width:210px;height:210px;right:-45px;bottom:-150px;background:#b6baff35}.hero-inner{position:relative;z-index:1;max-width:760px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:850;color:#d6defe;text-transform:uppercase;display:flex;align-items:center;gap:8px}.eyebrow span{width:25px;height:1px;background:#b4c4ff}.hero h1{font-size:clamp(27px,4vw,43px);letter-spacing:-1.5px;line-height:1.08;margin:13px 0 10px}.hero p{max-width:620px;color:#e1e6ff;font-size:13px;line-height:1.65;margin:0 0 20px}.hero-search{display:flex;gap:8px;background:#fff;border:1px solid #ffffffa8;padding:6px;border-radius:15px;max-width:690px;box-shadow:0 10px 30px #1b235633}.hero-search input{border:0;outline:0;min-width:0;flex:1;padding:11px 12px;color:#17243c;font-size:13px;background:transparent}.hero-search button{border:0;background:linear-gradient(130deg,#4775f0,#795ce0);color:white;font-weight:800;font-size:12px;border-radius:11px;padding:0 18px;box-shadow:0 5px 14px #4768d844}.hero-meta{display:flex;flex-wrap:wrap;gap:13px;margin-top:15px;color:#d7defc;font-size:10px}.hero-meta span{display:flex;gap:6px;align-items:center}.panel{background:#ffffffd9;border:1px solid #e3eaf6;border-radius:var(--radius);box-shadow:0 8px 28px rgba(37,62,112,.055)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 2px 11px}.section-head h2{font-size:15px;margin:0;letter-spacing:-.25px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.curriculum{padding:17px}.curriculum-grid{display:grid;grid-template-columns:1.3fr 1.5fr 1fr 1fr 1.25fr .85fr;gap:10px}.field label{display:block;font-size:10px;font-weight:800;color:#8390a5;margin:0 0 6px 2px}.field select{width:100%;min-width:0;border:1px solid #e2e9f4;background:#fbfcff;border-radius:11px;padding:10px 29px 10px 10px;font-size:11px;color:#31415e;outline:none}.field select:focus,.hero-search input:focus{border-color:#9db4ff}.context-note{margin:12px 2px 0;font-size:10px;color:#8996aa;display:flex;gap:7px;align-items:flex-start}.context-note b{color:#677896}.mode-row{display:flex;gap:7px;overflow:auto;padding:2px 2px 8px;scrollbar-width:none}.mode-row::-webkit-scrollbar,.source-row::-webkit-scrollbar{display:none}.mode-btn{flex:0 0 auto;border:1px solid #e0e7f3;background:#ffffffbf;color:#71809a;border-radius:999px;padding:9px 13px;font-size:11px;font-weight:800;transition:.18s}.mode-btn:hover{border-color:#b9c9ff;color:var(--blue)}.mode-btn.active{background:#e9efff;color:#315fe0;border-color:#cfdbff;box-shadow:0 3px 10px #7c98e51b}.source-panel{padding:14px 16px;margin-top:4px}.source-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.source-top strong{font-size:11px}.source-top small{color:#8a97aa;font-size:10px}.source-row{display:flex;gap:7px;overflow:auto;padding:11px 0 0;scrollbar-width:none}.source-chip{border:1px solid #e4eaf4;background:#f9fbff;color:#8793a7;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:800;white-space:nowrap}.source-chip.on{background:#edf2ff;color:#3c64d4;border-color:#d5e0ff}.source-chip:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#b8c1d0;margin-right:6px;vertical-align:1px}.source-chip.on:before{background:#4d79ed}.results-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:21px 2px 11px}.results-toolbar h2{font-size:16px;margin:0}.results-toolbar span{font-size:10px;color:#8895a9}.result-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px;align-items:start}.results-area{min-width:0}.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.result-card{background:#fff;border:1px solid #e4ebf5;border-radius:17px;padding:14px;box-shadow:0 5px 18px #304c8610;min-width:0;display:flex;flex-direction:column;gap:8px;animation:rise .25s ease both}.result-card.wide{grid-column:1/-1}.result-card img{width:100%;max-height:170px;object-fit:cover;border-radius:11px;background:#edf2fa}.result-card h3{font-size:13px;line-height:1.4;margin:0;color:#1e2d49}.result-card p{font-size:11px;line-height:1.6;color:#71809a;margin:0;overflow-wrap:anywhere}.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.source-tag{font-size:9px;font-weight:850;letter-spacing:.45px;text-transform:uppercase;color:#5674c5;background:#edf2ff;padding:5px 7px;border-radius:6px}.card-actions{display:flex;gap:7px;align-items:center;margin-top:auto;padding-top:3px}.open-link,.save-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #e1e8f3;border-radius:9px;padding:7px 10px;font-size:10px;font-weight:800;color:#526784;background:#fbfcff}.open-link:hover,.save-btn:hover{border-color:#bacaff;color:#315fe0}.save-btn{cursor:pointer}.save-btn.saved{background:#edf8f5;border-color:#c9eee2;color:#20856c}.empty-state{grid-column:1/-1;padding:34px 20px;text-align:center;border:1px dashed #d6e0ef;border-radius:18px;background:#ffffffa8}.empty-icon{font-size:27px;margin-bottom:7px}.empty-state strong{display:block;font-size:13px}.empty-state p{max-width:390px;margin:6px auto 0;font-size:11px;line-height:1.6;color:#8491a5}.side-stack{display:grid;gap:11px}.mini-panel{padding:14px}.mini-panel h3{font-size:11px;margin:0 0 9px}.status-list{display:grid;gap:8px}.status-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:#697891}.status-state{font-size:9px;font-weight:800;color:#8a97aa}.status-state.ok{color:#19866f}.status-state.err{color:#bd5b5b}.status-state.busy{color:#4c6fe1}.mini-tip{font-size:10px;line-height:1.55;color:#77869d;margin:0}.mini-tip b{color:#4e6283}.data-panel{padding:15px;margin:0 0 15px}.data-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.data-controls select{border:1px solid #e1e8f3;background:#fbfcff;border-radius:9px;padding:9px;font-size:10px;color:#52627c}.data-controls button,.primary-btn{border:0;border-radius:9px;background:linear-gradient(130deg,#426ff0,#8262df);color:#fff;padding:9px 13px;font-size:10px;font-weight:850}.data-chart-wrap{margin-top:13px;background:linear-gradient(180deg,#f9fbff,#fff);border:1px solid #e9eef7;border-radius:12px;padding:9px}.data-chart-wrap canvas{width:100%;height:180px;display:block}.data-caption{font-size:10px;color:#8390a4;margin-top:8px;line-height:1.5}.saved-list{display:grid;gap:9px}.saved-item{padding:11px;border:1px solid #e4ebf5;background:white;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.saved-item strong{font-size:11px}.saved-item a{font-size:10px;color:#456bd6;text-decoration:none;font-weight:800}.footer{padding:26px 5px 0;color:#99a5b6;font-size:10px;line-height:1.7}.footer a{color:#6983c9}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:20;background:#1d2b4c;color:#fff;padding:11px 15px;border-radius:12px;font-size:11px;box-shadow:0 8px 25px #10204444;transition:.22s}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-nav{display:none}@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1100px){.app{grid-template-columns:210px minmax(0,1fr)}.main{padding-right:18px}.curriculum-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.result-layout{grid-template-columns:minmax(0,1fr) 205px}}
+@media(max-width:820px){.app{display:block}.sidebar{display:none}.main{padding:13px 13px 95px}.topbar{margin:4px 2px 16px}.hero{padding:25px 19px 21px;border-radius:22px}.hero-search button{padding:0 13px}.curriculum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.result-layout{grid-template-columns:1fr}.side-stack{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-nav{position:fixed;z-index:15;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:3px;padding:7px;background:#ffffffed;border:1px solid #e1e8f5;border-radius:17px;box-shadow:0 10px 35px #22385e2a;backdrop-filter:blur(18px)}.mobile-nav button{border:0;background:transparent;color:#77859a;font-size:9px;font-weight:800;display:grid;gap:3px;justify-items:center;padding:5px 9px;border-radius:10px}.mobile-nav button.active{background:#eaf0ff;color:#3566e8}.mobile-nav .ico{font-size:16px}.results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.topbar .crumb{font-size:10px}.status-pill{padding:8px 10px;font-size:10px}.hero h1{font-size:30px}.hero p{font-size:12px}.hero-meta{gap:8px}.curriculum-grid{gap:8px}.field select{font-size:10px;padding:9px 22px 9px 8px}.section-head{margin-top:17px}.results-grid{grid-template-columns:1fr}.result-card.wide{grid-column:auto}.side-stack{grid-template-columns:1fr 1fr}.source-panel{padding:12px}.results-toolbar{align-items:flex-end}.results-toolbar h2{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">O</div><div><div class="brand-name">OMEXLA</div><div class="brand-sub">EDUSPHERE</div></div></div>
+    <div><div class="nav-label">LEARNING SPACE</div><nav class="nav" id="sideNav">
+      <button class="nav-btn active" data-view="all"><span class="ico">⌂</span>Discover</button>
+      <button class="nav-btn" data-view="knowledge"><span class="ico">◈</span>Knowledge</button>
+      <button class="nav-btn" data-view="space"><span class="ico">✦</span>Space science</button>
+      <button class="nav-btn" data-view="nature"><span class="ico">❋</span>Nature & life</button>
+      <button class="nav-btn" data-view="books"><span class="ico">▤</span>Book library</button>
+      <button class="nav-btn" data-view="research"><span class="ico">⌕</span>Research desk</button>
+      <button class="nav-btn" data-view="data"><span class="ico">▥</span>Data explorer</button>
+      <button class="nav-btn" data-view="saved"><span class="ico">♡</span>Saved items</button>
+    </nav></div>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-note"><strong>Learn beyond the textbook.</strong><p>Explore public knowledge from specialist science, research, library and data providers.</p></div>
+    <div class="sidebar-foot">A free-first learning workspace · v1.0</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar"><div class="crumb">Learning workspace <span> / </span><b id="crumbName">Discover</b></div><div class="top-actions"><div class="status-pill"><span class="dot"></span> Public knowledge network</div><button class="soft-btn" id="widerWebBtn" type="button">↗ Wider web</button></div></div>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow"><span></span> GLOBAL STUDENT KNOWLEDGE HUB</div>
+        <h1>Learn anything.<br>Explore everything.</h1>
+        <p>One learning space for trusted public knowledge, space science, biodiversity, books, academic research and real-world data.</p>
+        <div class="hero-search"><input id="query" type="search" placeholder="Search a topic — e.g. black holes, algebra, photosynthesis…" autocomplete="off"><button id="searchBtn" type="button">Explore topic&nbsp; ↗</button></div>
+        <div class="hero-meta"><span>✧ Public knowledge sources</span><span>⌁ Source-linked results</span><span>◇ Save discoveries locally</span></div>
+      </div>
+    </section>
+
+    <div class="section-head"><div><h2>Your learning context</h2><p>Choose a curriculum to personalise the search context.</p></div></div>
+    <section class="panel curriculum">
+      <div class="curriculum-grid">
+        <div class="field"><label for="country">COUNTRY / REGION</label><select id="country"><option value="Global">Global / International</option><option>India</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>South Africa</option><option>Other</option></select></div>
+        <div class="field"><label for="curriculum">CURRICULUM</label><select id="curriculum"><option>General learning</option><option>International Baccalaureate (IB)</option><option>Cambridge International</option></select></div>
+        <div class="field"><label for="level">LEVEL</label><select id="level"><option>All levels</option><option>Primary</option><option>Middle school</option><option>Secondary school</option><option>High school</option><option>Undergraduate</option><option>Postgraduate</option><option>Independent learner</option></select></div>
+        <div class="field"><label for="grade">GRADE / YEAR</label><select id="grade"><option>Not specified</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Year 5+</option></select></div>
+        <div class="field"><label for="subject">SUBJECT</label><select id="subject"><option>All subjects</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Computer science</option><option>History</option><option>Geography</option><option>Economics</option><option>Literature</option><option>General science</option></select></div>
+        <div class="field"><label for="language">CONTENT LANGUAGE</label><select id="language"><option value="en">English</option><option value="hi">Hindi</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option><option value="ar">Arabic</option><option value="ja">Japanese</option></select></div>
+      </div>
+      <div class="context-note">ⓘ <span><b>Curriculum-aware, not syllabus-certified:</b> these choices set your study profile. Most connected APIs do not expose official board-syllabus filters, so results are not automatically verified against a curriculum.</span></div>
+    </section>
+
+    <div class="section-head"><div><h2>Choose your learning area</h2><p>Each area routes your topic to the providers built for it.</p></div></div>
+    <div class="mode-row" id="modeRow">
+      <button class="mode-btn active" data-mode="all">✦ All areas</button>
+      <button class="mode-btn" data-mode="knowledge">◈ Knowledge</button>
+      <button class="mode-btn" data-mode="space">✧ Space science</button>
+      <button class="mode-btn" data-mode="nature">❋ Nature & life</button>
+      <button class="mode-btn" data-mode="books">▤ Books</button>
+      <button class="mode-btn" data-mode="research">⌕ Research</button>
+      <button class="mode-btn" data-mode="data">▥ Data & charts</button>
+      <button class="mode-btn" data-mode="images">▧ Visual library</button>
+    </div>
+
+    <section class="panel source-panel">
+      <div class="source-top"><div><strong>Connected knowledge providers</strong><br><small>Tap a provider to include or exclude it from the next search.</small></div><button class="soft-btn" id="resetSources" type="button">Reset sources</button></div>
+      <div class="source-row" id="sourceRow">
+        <button class="source-chip on" data-source="wiki" aria-pressed="true">Wikipedia</button>
+        <button class="source-chip on" data-source="wikidata" aria-pressed="true">Wikidata</button>
+        <button class="source-chip on" data-source="commons" aria-pressed="true">Wikimedia Commons</button>
+        <button class="source-chip" data-source="nasa" aria-pressed="false">NASA</button>
+        <button class="source-chip on" data-source="books" aria-pressed="true">Open Library</button>
+        <button class="source-chip" data-source="gbif" aria-pressed="false">GBIF</button>
+        <button class="source-chip on" data-source="crossref" aria-pressed="true">Crossref</button>
+        <button class="source-chip on" data-source="openalex" aria-pressed="true">OpenAlex</button>
+        <button class="source-chip" data-source="owid" aria-pressed="false">Our World in Data</button>
+      </div>
+    </section>
+
+    <div class="results-toolbar"><h2 id="resultsTitle">Explore public knowledge</h2><span id="resultCount">Ready when you are</span></div>
+    <div class="result-layout">
+      <div class="results-area">
+        <div id="results" class="results-grid">
+          <div class="empty-state"><div class="empty-icon">✧</div><strong>Your discovery space is ready</strong><p>Choose a learning area, set your curriculum context, enter a topic and press <b>Explore topic</b>. EduSphere will query the relevant public providers and show links back to their original sources.</p></div>
+        </div>
+        <section class="panel data-panel" id="dataPanel" style="display:none;margin-top:14px">
+          <div class="section-head" style="margin:0 0 10px"><div><h2>Our World in Data explorer</h2><p>Fetch a public dataset and plot a simple trend.</p></div></div>
+          <div class="data-controls"><select id="dataTopic"><option value="life-expectancy">Life expectancy</option><option value="population">World population</option><option value="co2">CO₂ emissions</option><option value="child-mortality">Child mortality</option><option value="literacy-rate">Literacy rate</option></select><select id="dataEntity"><option>World</option><option>India</option><option>United States</option><option>United Kingdom</option><option>China</option></select><button id="loadDataBtn" type="button">Load live data</button></div>
+          <div class="data-chart-wrap"><canvas id="owidCanvas" width="900" height="360" aria-label="Data trend chart"></canvas></div><div class="data-caption" id="dataCaption">Select an indicator and entity, then load the public CSV and metadata from Our World in Data. Source and units are shown here.</div>
+        </section>
+      </div>
+      <aside class="side-stack">
+        <section class="panel mini-panel"><h3>LIVE SOURCE STATUS</h3><div class="status-list" id="statusList"><div class="status-row"><span>Wikimedia</span><span class="status-state">Standby</span></div><div class="status-row"><span>NASA</span><span class="status-state">Standby</span></div><div class="status-row"><span>Research</span><span class="status-state">Standby</span></div><div class="status-row"><span>Other providers</span><span class="status-state">Standby</span></div></div></section>
+        <section class="panel mini-panel"><h3>HOW SEARCH WORKS</h3><p class="mini-tip">EduSphere routes topics by subject. NASA is reserved for space science; Catalogue of Life / GBIF for biodiversity observations; Crossref and OpenAlex for scholarly records; Open Library for book discovery; Wikimedia for broad reference knowledge.</p></section>
+        <section class="panel mini-panel"><h3>YOUR STUDY CONTEXT</h3><p class="mini-tip" id="contextSummary">Global / International · General learning · All levels · All subjects</p></section>
+        <section class="panel mini-panel"><h3>NEED A BROADER SEARCH?</h3><p class="mini-tip">Use <b>Wider web</b> to open a general web search in a new tab. It is separate from the source-linked API results inside EduSphere.</p></section>
+      </aside>
+    </div>
+
+    <section id="savedPanel" class="panel data-panel" style="display:none;margin-top:15px"><div class="section-head" style="margin:0 0 11px"><div><h2>Your saved discoveries</h2><p>Saved on this browser only.</p></div><button class="soft-btn" id="clearSaved" type="button">Clear saved</button></div><div id="savedList" class="saved-list"></div></section>
+
+    <div class="footer">OMEXLA EduSphere is an independent learning interface. Provider names and data remain the property of their respective publishers. Always open the source, review its licence and attribution terms, and check important academic facts against trusted course material. <br>Public data access is subject to provider availability, rate limits and usage policies.</div>
+  </main>
+</div>
+<nav class="mobile-nav" id="mobileNav"><button class="active" data-view="all"><span class="ico">⌂</span>Discover</button><button data-view="space"><span class="ico">✦</span>Space</button><button data-view="nature"><span class="ico">❋</span>Nature</button><button data-view="research"><span class="ico">⌕</span>Research</button><button data-view="saved"><span class="ico">♡</span>Saved</button></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+  // Public NASA API key supplied by the site owner. It is visible in this client-side file.
+  const NASA_API_KEY = 'kKCFrRtnWgnntNNbHh8wrwrG8jr8NHzmwKfCNQRG';
+  const CACHE_TTL = 4 * 60 * 60 * 1000;
+  const $ = (id) => document.getElementById(id);
+  const cache = new Map();
+  let activeMode = 'all';
+  let lastQuery = '';
+  const sourceState = {wiki:true,wikidata:true,commons:true,nasa:false,books:true,gbif:false,crossref:true,openalex:true,owid:false};
+  const resultStore = new Map();
+  const providerStatus = {};
+  const curriculumMap = {
+    'Global':['General learning','International Baccalaureate (IB)','Cambridge International','Advanced Placement (AP)','International GCSE'],
+    'India':['General learning','CBSE','CISCE / ICSE','State Board / Other','NIOS'],
+    'United States':['General learning','Common Core','Next Generation Science Standards','Advanced Placement (AP)','State curriculum'],
+    'United Kingdom':['General learning','National Curriculum (England)','GCSE','A-level','Scottish Curriculum'],
+    'Canada':['General learning','Provincial curriculum','International Baccalaureate (IB)'],
+    'Australia':['General learning','Australian Curriculum','State / Territory curriculum','International Baccalaureate (IB)'],
+    'South Africa':['General learning','CAPS','Independent curriculum'],
+    'Other':['General learning','International Baccalaureate (IB)','Cambridge International','Other / Custom']
+  };
+  const modeNames = {all:'Discover',knowledge:'Knowledge',space:'Space science',nature:'Nature & life',books:'Book library',research:'Research desk',data:'Data explorer',images:'Visual library',saved:'Saved items'};
+  const modeSources = {
+    all:['wiki','wikidata','commons','books','crossref','openalex'],
+    knowledge:['wiki','wikidata','commons'],
+    space:['wiki','commons','nasa'],
+    nature:['wiki','commons','gbif'],
+    books:['books','wiki'],
+    research:['crossref','openalex'],
+    data:['owid'],
+    images:['commons'],
+    saved:[]
+  };
+
+  function safeText(value){
+    if(value == null) return '';
+    const el = document.createElement('div');
+    el.innerHTML = String(value);
+    return (el.textContent || el.innerText || '').replace(/\s+/g,' ').trim();
+  }
+  function esc(value){return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function toast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2400);}
+  function setStatus(name,state,label){providerStatus[name]={state,label};renderStatuses();}
+  function renderStatuses(){
+    const labels=[['Wikimedia',['wiki','wikidata','commons']],['NASA',['nasa']],['Research',['crossref','openalex']],['Other providers',['books','gbif','owid']]];
+    $('statusList').innerHTML=labels.map(([name,keys])=>{
+      const active=keys.map(k=>providerStatus[k]).filter(Boolean);
+      let state='Standby',cls='';
+      if(active.some(x=>x.state==='busy')){state='Searching';cls='busy';}
+      else if(active.some(x=>x.state==='err')){state='Some errors';cls='err';}
+      else if(active.some(x=>x.state==='ok')){state='Connected';cls='ok';}
+      else if(keys.every(k=>providerStatus[k]?.state==='skip')){state='Not selected';}
+      return `<div class="status-row"><span>${name}</span><span class="status-state ${cls}">${state}</span></div>`;
+    }).join('');
+  }
+  async function fetchJSON(url, timeout=14000){
+    const key=url;
+    const cached=cache.get(key);
+    if(cached && Date.now()-cached.time<CACHE_TTL) return cached.value;
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),timeout);
+    try{
+      const response=await fetch(url,{signal:controller.signal,headers:{'Accept':'application/json'}});
+      if(!response.ok) throw new Error(`HTTP ${response.status}`);
+      const json=await response.json();
+      cache.set(key,{time:Date.now(),value:json});
+      return json;
+    } finally {clearTimeout(timer);}
+  }
+  function wikipediaBase(){const lang=$('language')?.value || 'en';return `https://${/^[a-z]{2,3}$/.test(lang)?lang:'en'}.wikipedia.org/w/api.php`;}
+  function currentContext(){return {country:$('country').value,curriculum:$('curriculum').value,level:$('level').value,grade:$('grade').value,subject:$('subject').value,language:$('language')?.value || 'en'};}
+  function updateContext(){const c=currentContext();$('contextSummary').textContent=[c.country,c.curriculum,c.level,c.grade!=='Not specified'?c.grade:'',c.subject,c.language.toUpperCase()].filter(Boolean).join(' · ');}
+  function setMode(mode){
+    activeMode=mode;
+    document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+    document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===mode || (mode==='all'&&b.dataset.view==='all')));
+    $('crumbName').textContent=modeNames[mode]||'Discover';
+    $('resultsTitle').textContent=mode==='all'?'Explore public knowledge':`Explore ${modeNames[mode]}`;
+    $('dataPanel').style.display=mode==='data'?'block':'none';
+    $('savedPanel').style.display=mode==='saved'?'block':'none';
+    // Set the provider defaults for the chosen learning area. The student can still toggle any chip.
+    const defaults=modeSources[mode]||modeSources.all;
+    Object.keys(sourceState).forEach(k=>sourceState[k]=defaults.includes(k));
+    renderSourceChips();
+    if(mode==='saved'){renderSaved();$('results').innerHTML='';$('resultCount').textContent='Saved on this device';}
+    else if(mode==='data'){$('results').innerHTML='<div class="empty-state"><div class="empty-icon">▥</div><strong>Explore real-world data</strong><p>Choose an indicator and region below, then load the live dataset from Our World in Data.</p></div>';}
+    else{$('results').innerHTML=`<div class="empty-state"><div class="empty-icon">✧</div><strong>${esc(modeNames[mode]||'Explore')} is ready</strong><p>Enter a topic above and run a search. Results will be fetched from the providers selected for this learning area.</p></div>`;$('resultCount').textContent='Ready when you are';}
+  }
+  function renderSourceChips(){document.querySelectorAll('.source-chip').forEach(b=>{const on=!!sourceState[b.dataset.source];b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
+  function renderEmpty(title,description){$('results').innerHTML=`<div class="empty-state"><div class="empty-icon">⌕</div><strong>${esc(title)}</strong><p>${esc(description)}</p></div>`;}
+  function createCard(item){
+    const id=item.id || `${item.source}-${Math.random().toString(36).slice(2)}`;
+    resultStore.set(id,item);
+    const image=item.image?`<img loading="lazy" src="${esc(item.image)}" alt="${esc(item.title)}" onerror="this.style.display='none'">`:'';
+    const desc=item.description?`<p>${esc(item.description.slice(0,520))}${item.description.length>520?'…':''}</p>`:'';
+    const meta=item.meta?`<p style="font-size:10px;color:#98a3b4">${esc(item.meta)}</p>`:'';
+    return `<article class="result-card ${item.wide?'wide':''}"><div class="card-top"><span class="source-tag">${esc(item.sourceLabel||item.source)}</span>${item.badge?`<span style="font-size:9px;color:#8794a8">${esc(item.badge)}</span>`:''}</div>${image}<h3>${esc(item.title)}</h3>${desc}${meta}<div class="card-actions"><a class="open-link" href="${esc(item.url||'#')}" target="_blank" rel="noopener noreferrer">Open source ↗</a><button class="save-btn" data-save="${esc(id)}" type="button">♡ Save</button></div></article>`;
+  }
+  function displayResults(items){
+    if(!items.length){renderEmpty('No results returned','Try a simpler topic, another learning area, or turn on another provider. Some public APIs may be temporarily unavailable.');return;}
+    $('results').innerHTML=items.map(createCard).join('');
+    $('resultCount').textContent=`${items.length} result${items.length===1?'':'s'} · live provider search`;
+  }
+  function cleanQuery(){return $('query').value.trim();}
+  function setBusyFor(keys){keys.forEach(k=>setStatus(k,'busy','Searching'));}
+  async function searchWikipedia(q){
+    const p=new URLSearchParams({action:'query',generator:'search',gsrsearch:q,gsrnamespace:'0',gsrlimit:'5',prop:'extracts',explaintext:'1',exintro:'1',exchars:'1100',format:'json',origin:'*'});
+    const data=await fetchJSON(`${wikipediaBase()}?${p}`);
+    return Object.values(data.query?.pages||{}).map((x,i)=>({id:`wiki-${x.pageid||i}`,source:'wiki',sourceLabel:'Wikipedia',title:x.title,description:safeText(x.extract)||'Open the article for the full reference entry.',url:`https://${currentContext().language}.wikipedia.org/wiki/${encodeURIComponent(x.title.replace(/ /g,'_'))}`,meta:'Article summary · follow the references for academic verification',badge:'Knowledge'}));
+  }
+  async function searchWikidata(q){
+    const p=new URLSearchParams({action:'wbsearchentities',search:q,language:currentContext().language,format:'json',origin:'*',limit:'5'});
+    const data=await fetchJSON(`https://www.wikidata.org/w/api.php?${p}`);
+    return (data.search||[]).map(x=>({id:`wd-${x.id}`,source:'wikidata',sourceLabel:'Wikidata',title:x.label||x.id,description:x.description||'Structured knowledge entity. Open Wikidata for identifiers and linked data.',url:x.concepturi||`https://www.wikidata.org/wiki/${x.id}`,meta:`Entity ID: ${x.id}`,badge:'Structured facts'}));
+  }
+  async function searchCommons(q){
+    const p=new URLSearchParams({action:'query',generator:'search',gsrsearch:q,gsrnamespace:'6',gsrlimit:'6',prop:'imageinfo',iiprop:'url',iiurlwidth:'700',format:'json',origin:'*'});
+    const data=await fetchJSON(`https://commons.wikimedia.org/w/api.php?${p}`);
+    return Object.values(data.query?.pages||{}).map(x=>({id:`commons-${x.pageid}`,source:'commons',sourceLabel:'Wikimedia Commons',title:x.title.replace(/^File:/,''),description:'Open the file page to review its creator, source and reuse licence before using this image in study material.',image:x.imageinfo?.[0]?.thumburl||x.imageinfo?.[0]?.url,url:`https://commons.wikimedia.org/wiki/${encodeURIComponent(x.title.replace(/ /g,'_'))}`,meta:'Image / media result · licence varies by file',badge:'Visual reference'})).filter(x=>x.image);
+  }
+  async function searchNASA(q){
+    const p=new URLSearchParams({q,media_type:'image','page_size':'6'});
+    const data=await fetchJSON(`https://images-api.nasa.gov/search?${p}`);
+    const items=data.collection?.items||[];
+    return items.map((x,i)=>{const d=x.data?.[0]||{};const image=x.links?.find(l=>l.render==='image'||l.rel==='preview')?.href;return {id:`nasa-${d.nasa_id||i}`,source:'nasa',sourceLabel:'NASA Image Library',title:d.title||'NASA image',description:safeText(d.description||'NASA image-library result. Open the NASA record for full details and context.'),image,url:`https://images.nasa.gov/details/${encodeURIComponent(d.nasa_id||'')}`,meta:d.date_created?`NASA media · ${d.date_created.slice(0,10)}`:'NASA public media',badge:'Space science'};}).filter(x=>x.image);
+  }
+  async function searchBooks(q){
+    const p=new URLSearchParams({q,limit:'6',fields:'key,title,author_name,first_publish_year,edition_count,cover_i,subject'});
+    const data=await fetchJSON(`https://openlibrary.org/search.json?${p}`);
+    return (data.docs||[]).map((d,i)=>({id:`book-${d.key||i}`,source:'books',sourceLabel:'Open Library',title:d.title||'Untitled book',description:`${(d.author_name||['Author not listed']).slice(0,3).join(', ')}${d.first_publish_year?` · First published ${d.first_publish_year}`:''}${d.subject?.length?` · Topics: ${d.subject.slice(0,3).join(', ')}`:''}`,image:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg`:null,url:d.key?`https://openlibrary.org${d.key}`:'https://openlibrary.org/',meta:`${d.edition_count||1} edition record(s) · Availability varies`,badge:'Book discovery'}));
+  }
+  async function searchGBIF(q){
+    // Use the maintained GBIF Occurrence API, not the deprecated GBIF Species search endpoint.
+    const p=new URLSearchParams({q,limit:'7',checklistKey:'7ddf754f-d193-4cc9-b351-99906754a03b'});
+    const data=await fetchJSON(`https://api.gbif.org/v1/occurrence/search?${p}`);
+    return (data.results||[]).slice(0,7).map((d,i)=>{
+      const media=(d.media||[]).find(m=>m.type==='StillImage'&&m.identifier);
+      const place=[d.locality,d.stateProvince,d.country].filter(Boolean).join(', ');
+      return {id:`gbif-occ-${d.key||i}`,source:'gbif',sourceLabel:'GBIF Occurrence',title:d.scientificName||d.species||'Biodiversity observation',description:[d.vernacularName,place,d.eventDate,d.basisOfRecord?`Record type: ${d.basisOfRecord.replace(/_/g,' ').toLowerCase()}`:''].filter(Boolean).join(' · ')||'A biodiversity occurrence record indexed by GBIF.',image:media?.identifier||null,url:d.key?`https://www.gbif.org/occurrence/${d.key}`:'https://www.gbif.org/',meta:'Observation / specimen record · location and date depend on the published record',badge:'Biodiversity observation'};
+    });
+  }
+  async function searchCrossref(q){
+    const p=new URLSearchParams({'query.bibliographic':q,rows:'5',select:'DOI,title,author,published,created,publisher,type,URL,is-referenced-by-count'});
+    const data=await fetchJSON(`https://api.crossref.org/works?${p}`);
+    return (data.message?.items||[]).map((d,i)=>{const date=d.published?.['date-parts']?.[0]?.join('-')||d.created?.['date-time']?.slice(0,4)||'Date unavailable';const title=d.title?.[0]||'Untitled publication';const authors=(d.author||[]).slice(0,3).map(a=>[a.given,a.family].filter(Boolean).join(' ')).join(', ');const url=d.DOI?`https://doi.org/${d.DOI}`:(d.URL||'https://www.crossref.org/');return {id:`crossref-${d.DOI||i}`,source:'crossref',sourceLabel:'Crossref',title,description:[authors,date,d.publisher].filter(Boolean).join(' · '),url,meta:`${d.type||'Publication'} · ${d['is-referenced-by-count']||0} citation references`,badge:'Publication metadata'};});
+  }
+  async function searchOpenAlex(q){
+    const p=new URLSearchParams({search:q,'per-page':'5',select:'id,doi,title,publication_year,authorships,primary_location,open_access,type'});
+    const data=await fetchJSON(`https://api.openalex.org/works?${p}`);
+    return (data.results||[]).map((d,i)=>{const authors=(d.authorships||[]).slice(0,3).map(a=>a.author?.display_name).filter(Boolean).join(', ');const oa=d.open_access?.oa_url;const id=(d.id||'').split('/').pop();return {id:`openalex-${id||i}`,source:'openalex',sourceLabel:'OpenAlex',title:d.title||'Untitled research work',description:[authors,d.publication_year?String(d.publication_year):'',d.type||'Research work'].filter(Boolean).join(' · '),url:oa||d.doi||d.id||'https://openalex.org/',meta:oa?'Open-access link found when available':'Metadata record · full text may require access',badge:'Academic research'};});
+  }
+  function parseCSV(text){
+    const rows=[];let row=[],cell='',quoted=false;
+    for(let i=0;i<text.length;i++){const ch=text[i],next=text[i+1];if(ch==='"'&&quoted&&next==='"'){cell+='"';i++;}else if(ch==='"'){quoted=!quoted;}else if(ch===','&&!quoted){row.push(cell);cell='';}else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&next==='\n')i++;row.push(cell);if(row.some(v=>v!==''))rows.push(row);row=[];cell='';}else cell+=ch;}
+    if(cell.length||row.length){row.push(cell);rows.push(row);}return rows;
+  }
+  async function loadOWID(){
+    if(!sourceState.owid){toast('Turn on Our World in Data to load a dataset.');return;}
+    const slug=$('dataTopic').value;const entity=$('dataEntity').value;
+    $('dataCaption').textContent='Loading CSV and chart metadata…';setStatus('owid','busy','Loading');
+    try{
+      const base=`https://ourworldindata.org/grapher/${encodeURIComponent(slug)}`;
+      const [csv,meta]=await Promise.all([
+        fetch(base+'.csv?csvType=full&useColumnShortNames=false').then(r=>{if(!r.ok)throw new Error(`CSV HTTP ${r.status}`);return r.text();}),
+        fetchJSON(base+'.metadata.json')
+      ]);
+      const rows=parseCSV(csv);if(rows.length<2)throw new Error('No data rows');
+      const headers=rows[0];const yearIndex=headers.findIndex(h=>/^year$|^day$/i.test(h));if(yearIndex<0)throw new Error('Year column unavailable');
+      let valueIndex=headers.findIndex((h,i)=>i>=yearIndex+1&&h.trim()!=='');if(valueIndex<0)throw new Error('Indicator column unavailable');
+      let entityRows=rows.slice(1).filter(r=>r[0]===entity);
+      if(!entityRows.length&&entity==='World')entityRows=rows.slice(1).filter(r=>/^(OWID_WRL|World)$/i.test(r[1]||''));
+      if(!entityRows.length){entityRows=rows.slice(1).filter(r=>r[0]==='World'||r[1]==='OWID_WRL');}
+      if(!entityRows.length)throw new Error(`No ${entity} series in this indicator. Try World or another region.`);
+      const points=entityRows.map(r=>({year:String(r[yearIndex]||''),value:Number(String(r[valueIndex]||'').replace(/,/g,''))})).filter(p=>p.year&&Number.isFinite(p.value)).slice(-22);
+      if(!points.length)throw new Error('No numeric values found for this series');
+      drawChart(points,slug);
+      const chartTitle=meta.chart?.title||slug.replace(/-/g,' ');
+      const unit=meta.columns?.[valueIndex-2]?.unit||meta.columns?.[valueIndex-2]?.display?.unit||'';
+      $('dataCaption').textContent=`${chartTitle} · ${entity} · ${points[0].year}–${points[points.length-1].year}${unit?` · Unit: ${unit}`:''}. Data and methodology: Our World in Data. Check the original chart for source notes and caveats.`;
+      setStatus('owid','ok','Loaded');toast('Dataset loaded');
+    }catch(err){setStatus('owid','err','Unavailable');$('dataCaption').textContent=`Could not load this dataset: ${err.message}. Try another indicator or use the original Our World in Data chart.`;toast('The data provider did not respond.');}
+  }
+  function drawChart(points,slug){
+    const canvas=$('owidCanvas'),ctx=canvas.getContext('2d');const cssW=canvas.clientWidth||700,cssH=180,dpr=window.devicePixelRatio||1;
+    canvas.width=Math.round(cssW*dpr);canvas.height=Math.round(cssH*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cssW,cssH);
+    const pad={l:48,r:12,t:12,b:27},w=cssW-pad.l-pad.r,h=cssH-pad.t-pad.b;
+    const vals=points.map(p=>p.value),min=Math.min(...vals),max=Math.max(...vals),range=(max-min)||1;
+    ctx.strokeStyle='#e5ebf5';ctx.lineWidth=1;ctx.fillStyle='#8794a9';ctx.font='10px system-ui';
+    for(let i=0;i<4;i++){const y=pad.t+(h*i/3);ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(cssW-pad.r,y);ctx.stroke();const v=max-(range*i/3);ctx.fillText(shortNumber(v),3,y+3);}
+    const coords=points.map((p,i)=>({x:pad.l+(points.length===1?w/2:(w*i/(points.length-1))),y:pad.t+h-((p.value-min)/range)*h}));
+    const grad=ctx.createLinearGradient(0,pad.t,0,pad.t+h);grad.addColorStop(0,'rgba(87,121,239,.22)');grad.addColorStop(1,'rgba(87,121,239,0)');
+    ctx.beginPath();coords.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.lineTo(coords[coords.length-1].x,pad.t+h);ctx.lineTo(coords[0].x,pad.t+h);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+    ctx.beginPath();coords.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#5378e8';ctx.lineWidth=2.5;ctx.stroke();
+    coords.forEach((p,i)=>{if(i===0||i===coords.length-1||i%Math.ceil(coords.length/5)===0){ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#5378e8';ctx.lineWidth=2;ctx.stroke();}});
+    ctx.fillStyle='#8996aa';ctx.font='9px system-ui';ctx.fillText(points[0].year,pad.l,pad.t+h+18);const last=points[points.length-1].year;const lw=ctx.measureText(last).width;ctx.fillText(last,cssW-pad.r-lw,pad.t+h+18);
+  }
+  function shortNumber(n){if(Math.abs(n)>=1e9)return (n/1e9).toFixed(1)+'B';if(Math.abs(n)>=1e6)return (n/1e6).toFixed(1)+'M';if(Math.abs(n)>=1e3)return (n/1e3).toFixed(1)+'k';return Number(n).toFixed(1);}
+  async function addNearEarthObjects(items){
+    const start=new Date().toISOString().slice(0,10);const p=new URLSearchParams({start_date:start,end_date:start,api_key:NASA_API_KEY});
+    try{
+      const data=await fetchJSON(`https://api.nasa.gov/neo/rest/v1/feed?${p}`,10000);
+      const objects=data.near_earth_objects?.[start]||[];
+      const summary=objects.slice(0,4).map(o=>{const close=o.close_approach_data?.[0];const km=close?.miss_distance?.kilometers;return {id:`neo-${o.id}`,source:'nasa',sourceLabel:'NASA NeoWs',title:o.name||'Near-Earth object',description:`Estimated maximum diameter: ${o.estimated_diameter?.kilometers?.estimated_diameter_max?.toFixed(3)||'Not listed'} km. Close approach distance: ${km?Number(km).toLocaleString()+' km':'Not listed'}. Potentially hazardous classification: ${o.is_potentially_hazardous_asteroid?'Yes':'No'}. A near-Earth classification does not mean an impact is expected.`,url:o.nasa_jpl_url||'https://cneos.jpl.nasa.gov/',meta:`Approach date: ${close?.close_approach_date||start}`,badge:'NASA asteroid data'};});
+      items.push(...summary);setStatus('nasa','ok','Loaded');
+    }catch(err){setStatus('nasa','err','Feed unavailable');}
+  }
+  async function runSearch(){
+    const q=cleanQuery();if(!q){toast('Enter a topic to explore first.');$('query').focus();return;}
+    if(activeMode==='saved'){setMode('all');}
+    lastQuery=q;$('searchBtn').disabled=true;$('searchBtn').textContent='Searching…';$('resultCount').textContent='Contacting public providers…';
+    renderEmpty('Searching your topic…','EduSphere is querying the selected public providers. A slow provider will not stop the others from returning results.');
+    const selected=Object.keys(sourceState).filter(k=>sourceState[k]);
+    if(activeMode==='data'){
+      $('dataPanel').style.display='block';
+      if(/co2|carbon|climate|emission/i.test(q))$('dataTopic').value='co2';else if(/population/i.test(q))$('dataTopic').value='population';else if(/life expect/i.test(q))$('dataTopic').value='life-expectancy';else if(/child mortal/i.test(q))$('dataTopic').value='child-mortality';else if(/literacy|reading|education/i.test(q))$('dataTopic').value='literacy-rate';
+      await loadOWID();$('searchBtn').disabled=false;$('searchBtn').textContent='Explore topic ↗';return;
+    }
+    if(!selected.length){renderEmpty('No providers selected','Turn on at least one provider above, then search again.');$('searchBtn').disabled=false;$('searchBtn').textContent='Explore topic ↗';return;}
+    setBusyFor(selected);
+    const jobs=[];
+    const add=(key,fn)=>jobs.push((async()=>{try{const results=await fn(q);setStatus(key,'ok','Connected');return results;}catch(err){setStatus(key,'err',err.message||'Unavailable');return [];} })());
+    for(const key of selected){
+      if(key==='wiki')add(key,searchWikipedia);
+      if(key==='wikidata')add(key,searchWikidata);
+      if(key==='commons')add(key,searchCommons);
+      if(key==='nasa')add(key,searchNASA);
+      if(key==='books')add(key,searchBooks);
+      if(key==='gbif')add(key,searchGBIF);
+      if(key==='crossref')add(key,searchCrossref);
+      if(key==='openalex')add(key,searchOpenAlex);
+    }
+    const all=await Promise.all(jobs);const results=all.flat();
+    if(activeMode==='space'&&selected.includes('nasa'))await addNearEarthObjects(results);
+    const priority={wiki:1,wikidata:2,commons:3,nasa:4,books:5,gbif:6,crossref:7,openalex:8};
+    results.sort((a,b)=>(priority[a.source]||99)-(priority[b.source]||99));
+    displayResults(results);$('searchBtn').disabled=false;$('searchBtn').textContent='Explore topic ↗';
+    if(!results.length)toast('No results came back. Try another provider or topic.');
+    updateContext();
+  }
+  function saveItem(id){
+    const item=resultStore.get(id);if(!item)return;
+    const saved=JSON.parse(localStorage.getItem('omexlaEduSphereSaved')||'[]');
+    if(saved.some(x=>x.id===id)){toast('Already saved');return;}
+    saved.unshift({id:item.id||id,title:item.title,url:item.url,source:item.sourceLabel||item.source,description:item.description||''});
+    localStorage.setItem('omexlaEduSphereSaved',JSON.stringify(saved.slice(0,100)));renderSaved();toast('Saved to this browser');
+  }
+  function renderSaved(){
+    const saved=JSON.parse(localStorage.getItem('omexlaEduSphereSaved')||'[]');
+    $('savedList').innerHTML=saved.length?saved.map(x=>`<div class="saved-item"><div><strong>${esc(x.title)}</strong><div style="font-size:9px;color:#8b98aa;margin-top:3px">${esc(x.source)}</div></div><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a></div>`).join(''):'<div class="empty-state"><div class="empty-icon">♡</div><strong>No saved discoveries yet</strong><p>Use the Save button on a result to keep it here on this browser.</p></div>';
+  }
+  function showWiderWeb(){const q=cleanQuery();if(!q){toast('Enter a topic before opening wider web search.');return;}const c=currentContext();const suffix=[c.subject!=='All subjects'?c.subject:'',c.level!=='All levels'?c.level:'',c.curriculum!=='General learning'?c.curriculum:''].filter(Boolean).join(' ');const term=[q,suffix].filter(Boolean).join(' ');window.open(`https://www.google.com/search?q=${encodeURIComponent(term)}`,'_blank','noopener');}
+
+  $('searchBtn').addEventListener('click',runSearch);
+  $('query').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();});
+  $('widerWebBtn').addEventListener('click',showWiderWeb);
+  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.view)));
+  document.querySelectorAll('.source-chip').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.source;const next=!sourceState[key];if(next&&key==='nasa'&&activeMode!=='space'){setMode('space');return;}if(next&&key==='gbif'&&activeMode!=='nature'){setMode('nature');return;}if(next&&key==='owid'&&activeMode!=='data'){setMode('data');return;}sourceState[key]=next;renderSourceChips();}));
+  $('resetSources').addEventListener('click',()=>{Object.keys(sourceState).forEach(k=>sourceState[k]=(modeSources[activeMode]||modeSources.all).includes(k));renderSourceChips();toast('Provider selection reset');});
+  $('country').addEventListener('change',()=>{const options=curriculumMap[$('country').value]||curriculumMap.Other;$('curriculum').innerHTML=options.map(x=>`<option>${esc(x)}</option>`).join('');updateContext();});
+  ['curriculum','level','grade','subject'].forEach(id=>$(id).addEventListener('change',updateContext));
+  $('loadDataBtn').addEventListener('click',loadOWID);
+  $('clearSaved').addEventListener('click',()=>{localStorage.removeItem('omexlaEduSphereSaved');renderSaved();toast('Saved items cleared');});
+  $('results').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b){saveItem(b.dataset.save);b.classList.add('saved');b.textContent='✓ Saved';}});
+  updateContext();renderSourceChips();renderStatuses();
+  $('language').addEventListener('change',updateContext);
+})();
+</script>
+</body>
+</html>
